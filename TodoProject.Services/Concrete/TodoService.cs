@@ -20,13 +20,10 @@ namespace TodoProject.Services.Concrete
 
         public async Task<IEnumerable<TodoResponse>> GetAllTodosAsync()
         {
-
             var todos = await _todoRepository.GetAllTodosAsync();
 
             // return todos.ToTodoResponses();
-
             return todos.ToTodoResponsesLinq();
-
         }
     }
 }
