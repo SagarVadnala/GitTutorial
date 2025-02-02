@@ -10,5 +10,7 @@ namespace TodoProject.Repositories.Repositories.Contracts
 
         Task<IEnumerable<Todos>> GetAllTodosAsync(string todoName);
 
+        Task<bool> DeleteTodosAsync(int todoId);
+
     }
 }

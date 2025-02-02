@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
+using TodoProject.Models;
 using TodoProject.Services.Contracts;
 
 // Data Transfer Object (DTOs)
@@ -17,28 +18,53 @@ namespace TodoProject.Controllers
             _todoService = todoService;
         }
 
-       
-
 
         [HttpGet]
+        [Route("getall")]
         public async Task<IActionResult> Get()
         {
             var response = await _todoService.GetAllTodosAsync();
             return Ok(response);
         }
 
-        [HttpPost]
-        public IActionResult Post()
+        [HttpGet]
+        [Route("getByName")]
+        public async Task<IActionResult> GetTodosByName(string name)
         {
-          
+            var response = await _todoService.GetAllTodosAsync(name);
+            if (response.Any())
+            {
+                return Ok(response);  // 200
+            }
+            return NotFound($"There are no todos exists in database with name is {name}"); // 404
+        }
 
-            return Ok();
+        [HttpPost]
+        public async Task<IActionResult> Post([FromBody]TodoRequest todoRequest)
+        {
+            // validation  - Pending
+
+            var response = await _todoService.AddTodosAsync(todoRequest);
+
+            if (response)
+            {
+                return Created("/api/Todos",response);  // 201
+            }
+
+            return BadRequest();
         }
 
         [HttpDelete]
-        public IActionResult Delete()
+        public async Task<IActionResult> Delete(int todoId)
         {
-            return Ok();
+            var response = await _todoService.DeleteTodosAsync(todoId);
+
+            if (response)
+            {
+                return NoContent();
+            }
+
+            return BadRequest();
         }
 
         [HttpPut]

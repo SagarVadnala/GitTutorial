@@ -15,7 +15,7 @@ namespace TodoProject.Domain.Configurations
 
             builder.Property(x => x.IsCompleted).IsRequired().HasDefaultValue(false);
 
-            builder.Property(x => x.CreatedDate);
+            builder.Property(x => x.CreatedDate).IsRequired().HasDefaultValue("02-02-2025");
         }
     }
 }

@@ -31,7 +31,9 @@ namespace TodoProject.Domain.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TodoId"));
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValue(new DateTime(2025, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified));
 
                     b.Property<bool>("IsCompleted")
                         .ValueGeneratedOnAdd()

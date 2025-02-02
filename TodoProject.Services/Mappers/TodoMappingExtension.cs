@@ -6,7 +6,8 @@ namespace TodoProject.Services.Mappers
 {
     public static class TodoMappingExtension
     {
-        public static IEnumerable<TodoResponse> ToTodoResponses(this IEnumerable<Todos> todos)
+        public static IEnumerable<TodoResponse> ToTodoResponses(
+            this IEnumerable<Todos> todos)
         {
             List<TodoResponse> todoList
                  = new List<TodoResponse>();
@@ -36,7 +37,8 @@ namespace TodoProject.Services.Mappers
             return todos.Select(x => x.ToTodoResponsesLinq());
         }
 
-        public static TodoResponse ToTodoResponsesLinq(this Todos todos)
+        public static TodoResponse ToTodoResponsesLinq(
+            this Todos todos)
         {
             return new TodoResponse
             {
@@ -44,6 +46,16 @@ namespace TodoProject.Services.Mappers
                 IsCompleted = todos.IsCompleted,
                 TodoId = todos.TodoId,
                 TodoName = todos.TodoName,
+            };
+        }
+
+
+        public static Todos ToTodos(this TodoRequest todoRequest)
+        {
+            return new Todos
+            {
+                TodoName = todoRequest.TodoName,
+                IsCompleted = todoRequest.IsCompleted
             };
         }
 
