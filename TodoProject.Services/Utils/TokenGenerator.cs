@@ -8,6 +8,7 @@ using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
+using TodoProject.Models;
 
 namespace TodoProject.Services.Utils
 {
@@ -20,9 +21,7 @@ namespace TodoProject.Services.Utils
             _configuration = configuration;
         }
 
-
-
-        public string GenerateToken()
+        public string GenerateToken(UserResponseModel responseModel)
         {
             string secretKey = _configuration["Jwt:Secret"]!;
 
@@ -34,8 +33,9 @@ namespace TodoProject.Services.Utils
                  = new SecurityTokenDescriptor
                  {
                      Subject = new ClaimsIdentity([
-                          new Claim("uname","test"),
-                          new Claim("email","user@gmail.com")
+                          new Claim("UserName",responseModel.CompleteName),
+                          new Claim("Email",responseModel.Email),
+                          new Claim("IsAdmin",responseModel.IsAdmin.ToString())
                         ]),
                      Expires = DateTime.UtcNow.AddMinutes(Convert.ToInt32(_configuration["Jwt:TokenExpiryInMinutes"])),
                      SigningCredentials = credentials,

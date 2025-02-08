@@ -37,6 +37,7 @@ namespace TodoProject
             builder.Services.AddSingleton<TokenGenerator>();
 
             builder.Services.AddTransient<ITodoService, TodoService>();
+            builder.Services.AddTransient<IUserService, UserService>();
             builder.Services.AddTransient<ITodoRepository, TodoRepository>();
             builder.Services.AddTransient<IUserRepository, UserRepository>();
 

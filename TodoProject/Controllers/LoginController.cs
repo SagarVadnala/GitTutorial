@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TodoProject.Services.Contracts;
 using TodoProject.Services.Utils;
 
 namespace TodoProject.Controllers
@@ -9,25 +10,27 @@ namespace TodoProject.Controllers
     [Authorize]
     public class LoginController : ControllerBase
     {
+        private readonly IUserService _userService;
         private readonly TokenGenerator _tokenGenerator;
 
-        public LoginController(TokenGenerator tokenGenerator)
+        public LoginController(
+            IUserService userService,
+            TokenGenerator tokenGenerator)
         {
+            this._userService = userService;
             _tokenGenerator = tokenGenerator;
         }
 
         [HttpGet]
         [AllowAnonymous]
-        public async Task<IActionResult> ValidateUser(string userName,string password)
+        public async Task<IActionResult> ValidateUser(string userName, string password)
         {
 
-            if(userName == "test" && password == "password")
-            {
-                var securityToken = _tokenGenerator.GenerateToken();
+            var userDetails = await _userService.GetUser(userName, password);
 
-                return Ok(securityToken);
-            }
-            return BadRequest("You're credentials are not correct");
+            var securityToken = _tokenGenerator.GenerateToken(userDetails);
+
+            return Ok(securityToken);
         }
     }
 }
