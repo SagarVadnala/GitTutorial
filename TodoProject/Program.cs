@@ -1,10 +1,14 @@
 
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 using TodoProject.Domain;
 using TodoProject.Repositories.Repositories.Concrete;
 using TodoProject.Repositories.Repositories.Contracts;
 using TodoProject.Services.Concrete;
 using TodoProject.Services.Contracts;
+using TodoProject.Services.Utils;
 
 namespace TodoProject
 {
@@ -26,11 +30,29 @@ namespace TodoProject
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+            builder.Services.AddAuthorization();
 
             // Injecting Dependicies
+
+            builder.Services.AddSingleton<TokenGenerator>();
+
             builder.Services.AddTransient<ITodoService, TodoService>();
             builder.Services.AddTransient<ITodoRepository, TodoRepository>();
             builder.Services.AddTransient<IUserRepository, UserRepository>();
+
+
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.RequireHttpsMetadata = false;
+                    options.TokenValidationParameters = new TokenValidationParameters()
+                    {
+                        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Secret"]!)),
+                        ValidIssuer = builder.Configuration["Jwt:Issuer"],
+                        ValidAudience = builder.Configuration["Jwt:Audience"],
+                        ClockSkew = TimeSpan.Zero
+                    };
+                });
 
 
             var app = builder.Build();
@@ -44,8 +66,8 @@ namespace TodoProject
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
             app.UseAuthorization();
-
 
             app.MapControllers();
 
