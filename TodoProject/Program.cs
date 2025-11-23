@@ -24,7 +24,7 @@ namespace TodoProject
 
             builder.Services.AddDbContext<TodoDbContext>(options =>
             {
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DatabaseConnection"));
+                options.UseSqlServer(builder.Configuration.GetConnectionString("LocalDb"));
             });
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -64,13 +64,15 @@ namespace TodoProject
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
-            app.UseHttpsRedirection();
-
             app.UseAuthentication();
             app.UseAuthorization();
 
+            app.UseHttpsRedirection();
             app.MapControllers();
+
+        
+
+         
 
             app.Run();
         }
